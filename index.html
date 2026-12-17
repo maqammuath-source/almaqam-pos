@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-Maqam POS | نظام المقام المحاسبي للبقالات والمحلات</title>
+<meta name="description" content="نظام محاسبي وتجاري متكامل يعمل دون انترنت: بيع ودفتر دين ومخزون وصلاحية ومحاسبة مزدوجة القيد وفروع موحدة، مع استيراد الأصناف والزبائن وديونهم من نظامك القديم ومراقبة عبر Telegram ولوحة مالك على الهاتف.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AL-Maqam POS | محلك كامل تحت عينك">
+<meta property="og:description" content="يعمل دون انترنت، يستورد أصنافك وزبائنك وديونهم من نظامك القديم، ويرسل مبيعاتك وإيراداتك لحظيا إلى Telegram.">
+<meta property="og:image" content="https://almaqam-pos.vercel.app/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071a33">
+<link rel="icon" href="./logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#071a33;--navy2:#0b2a52;--gold:#e8b93e;--gold2:#f6d67c;--ink:#10233f;--muted:#5b6b82;--bg:#f6f8fc;--green:#1faa55}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}img{max-width:100%}
+.wrap{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(7,26,51,.94);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px}
+.brand img{width:46px;height:46px;border-radius:13px;object-fit:cover}
+.brand small{display:block;font-size:11px;color:var(--gold2);font-weight:700}
+.links{display:flex;gap:20px;font-weight:700;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:900;font-size:16px;border:0;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a02;box-shadow:0 10px 26px rgba(232,185,62,.38)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 26px rgba(31,170,85,.32)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-sm{padding:9px 20px;font-size:14px}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#17509b 0,transparent 60%),radial-gradient(700px 420px at 5% 110%,#8a6a14 0,transparent 55%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:64px 0 74px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.pill{display:inline-block;background:rgba(232,185,62,.16);color:var(--gold2);border:1px solid rgba(232,185,62,.45);padding:5px 16px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(31px,5.2vw,52px);line-height:1.38;font-weight:900}h1 .gold{color:var(--gold2)}
+.lead{font-size:clamp(16px,2.2vw,19px);color:#d7e3f4;margin:18px 0 28px}
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#c9d8ee;font-weight:700;font-size:14px}
+.hero-card{position:relative;text-align:center}
+.hero-card .logo{width:min(340px,78vw);border-radius:56px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.badge{position:absolute;background:#fff;color:var(--ink);font-weight:900;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.32);white-space:nowrap}
+.b1{top:6%;right:-2%}.b2{bottom:16%;left:-3%}.b3{bottom:-4%;right:8%}
+.stats{background:#fff;border-bottom:1px solid #e6ecf5}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:24px 0;gap:10px}
+.stat b{font-size:24px;color:var(--navy2);display:block;line-height:1.35}
+.stat span{color:var(--muted);font-weight:700;font-size:14px}
+section{padding:70px 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 42px}
+.kicker{color:#a87e10;font-weight:900}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.45;color:var(--navy)}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e6ecf5;border-radius:20px;padding:28px 24px;box-shadow:0 8px 28px rgba(11,42,82,.05)}
+.icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#fff3cf,#ffe9a8);display:grid;place-items:center;font-size:27px;margin-bottom:15px}
+.card h3{font-size:19px;font-weight:900;margin-bottom:7px}.card p{color:var(--muted)}
+.dark{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}.dark h2{color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.checks{list-style:none;margin-top:18px}
+.checks li{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-weight:700}
+.checks li::before{content:"✓ ";color:var(--gold2);font-weight:900}
+.phone{background:#0e1622;border-radius:36px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.45);max-width:400px;margin:auto;width:100%}
+.chat{background:#0b141a;border-radius:24px;padding:20px 16px;min-height:380px}
+.chat-title{color:#fff;font-weight:900;text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.msg{background:#1f2c34;color:#e9edef;border-radius:14px;padding:12px 15px;margin-bottom:12px;font-size:15px;line-height:1.75;max-width:92%}
+.msg b{color:var(--gold2)}.msg .time{display:block;text-align:left;font-size:11px;color:#8696a0;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:28px}
+.chip{background:#fff;border:1.5px solid #e8d28a;color:var(--navy2);font-weight:900;padding:9px 20px;border-radius:999px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border-radius:20px;padding:30px 24px;text-align:center;border:1px solid #e6ecf5}
+.step .num{width:54px;height:54px;margin:0 auto 15px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;font-size:24px;font-weight:900;color:#231a02}
+.step h3{font-weight:900;font-size:19px;margin-bottom:7px}.step p{color:var(--muted)}
+.note{margin-top:24px;background:#fff8e1;border:1px solid #f0d98c;border-radius:16px;padding:17px 22px;font-weight:700;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shot{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #e6ecf5;cursor:zoom-in;box-shadow:0 8px 28px rgba(11,42,82,.06)}
+.shot img{width:100%;height:230px;object-fit:cover;object-position:top;display:block;background:#eaf0f8}
+.shot figcaption{padding:13px 17px;font-weight:900;text-align:center}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:2px dashed #cfdaea;border-radius:20px;padding:46px 22px;color:var(--muted);font-weight:800}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(11,42,82,.07)}
+th,td{padding:16px 18px;text-align:right;border-bottom:1px solid #e9eff7}
+th{background:var(--navy);color:#fff}th.hl{background:#a87e10}td:first-child{font-weight:900}
+.yes{color:var(--green);font-weight:900}.no{color:#c0392b;font-weight:800}
+.faq{max-width:820px;margin:auto}
+details{background:#fff;border:1px solid #e6ecf5;border-radius:16px;padding:19px 23px;margin-bottom:13px}
+summary{font-weight:900;cursor:pointer;font-size:17px}details p{color:var(--muted);margin-top:9px}
+.cta{background:radial-gradient(800px 400px at 50% -20%,#17509b,transparent 65%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.cta h2{color:#fff}.cta p{color:#d7e3f4;margin:13px 0 24px}
+.phones{display:grid;gap:13px}
+.phone-link{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 21px;font-weight:900;font-size:19px;direction:ltr}
+.phone-link span{font-size:13px;color:var(--gold2);direction:rtl}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:30px 27px;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+form h3{font-size:22px;font-weight:900}form p{color:var(--muted);margin:0 0 18px;font-size:15px}
+label{font-weight:900;font-size:14px;display:block;margin:13px 0 5px}
+input,select{width:100%;padding:13px 15px;border:1.5px solid #d8e2ef;border-radius:13px;font-family:inherit;font-size:16px;background:#fbfcfe}
+form .btn{width:100%;margin-top:21px}
+footer{background:#04101f;color:#aebfd6;text-align:center;padding:34px 0 96px}
+footer img{width:58px;height:58px;border-radius:16px;margin-bottom:11px}footer b{color:#fff}
+.mobile-bar{position:fixed;bottom:0;right:0;left:0;z-index:60;display:none;gap:10px;padding:11px 14px calc(11px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e2eaf4}
+.mobile-bar a{flex:1}
+.lightbox{position:fixed;inset:0;background:rgba(2,8,18,.94);z-index:100;display:none;place-items:center;padding:22px}
+.lightbox.open{display:grid}.lightbox img{max-height:84vh;max-width:96vw;border-radius:16px}
+.lb-cap{color:#fff;text-align:center;font-weight:900;margin-top:14px;font-size:18px}
+.lb-btn{position:absolute;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);width:48px;height:48px;border-radius:50%;font-size:23px;cursor:pointer;display:grid;place-items:center}
+.lb-close{top:18px;left:18px}.lb-prev{right:16px;top:50%}.lb-next{left:16px;top:50%}
+@media(max-width:900px){.links{display:none}.hero-grid,.split,.cta-grid{grid-template-columns:1fr}.grid,.steps,.gallery{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}.hero{padding:44px 0 56px}.mobile-bar{display:flex}}
+@media(max-width:560px){.grid,.steps,.gallery{grid-template-columns:1fr}.shot img{height:auto;max-height:420px;object-fit:contain}th,td{padding:13px 11px;font-size:14px}.badge{font-size:12.5px;padding:7px 12px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="./logo.png" alt="شعار AL-Maqam Software"><span>AL-Maqam POS<small>AL-Maqam Software</small></span></a>
+<nav class="links"><a href="#features">المزايا</a><a href="#accounting">المحاسبة</a><a href="#telegram">Telegram والفروع</a><a href="#import">استيراد Excel</a><a href="#screens">صور النظام</a></nav>
+<a class="btn btn-gold btn-sm" href="#contact">اطلب نسخة تجريبية</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<span class="pill">نظام محاسبي وتجاري متكامل للبقالات والمحلات في اليمن</span>
+<h1>محلك كامل تحت عينك، <span class="gold">يعمل دون انترنت</span> وتصلك مبيعاته لحظيا</h1>
+<p class="lead">بيع ودفتر دين ومخزون وصلاحية ومحاسبة كاملة في نظام واحد خفيف، يستورد أصنافك وزبائنك وديونهم من نظامك القديم، ويراقب مالك المحل مبيعاته وإيراداته عبر Telegram ولوحة هاتف آمنة.</p>
+<div class="hero-btns">
+<a class="btn btn-wa" href="https://wa.me/967782885782" target="_blank" rel="noopener">اطلب نسختك التجريبية</a>
+<a class="btn btn-ghost" href="#screens">شاهد صور النظام الحقيقية</a>
+</div>
+<div class="trust"><span>✓ تركيب وتدريب عن بعد</span><span>✓ جميع المحافظات</span><span>✓ بدون اشتراك شهري</span></div>
+</div>
+<div class="hero-card">
+<img class="logo" src="./logo.png" alt="AL-Maqam Software">
+<span class="badge b1">📴 يعمل محليا دون انترنت</span>
+<span class="badge b2">✈️ مراقبة Telegram لحظية</span>
+<span class="badge b3">📱 لوحة مالك على الهاتف</span>
+</div>
+</div></div>
+<div class="stats"><div class="wrap">
+<div class="stat"><b>100%</b><span>عمل دون انترنت</span></div>
+<div class="stat"><b>محاسبة كاملة</b><span>قيد مزدوج وقوائم مالية</span></div>
+<div class="stat"><b>فروع موحدة</b><span>تقرير واحد لكل فروعك</span></div>
+<div class="stat"><b>مدى الحياة</b><span>ترخيص بلا اشتراك شهري</span></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+<div class="sec-head"><span class="kicker">لماذا المقام؟</span><h2>كل ما تحتاجه البقالة في نظام واحد خفيف وسريع</h2><p>صمم لظروف السوق اليمني الحقيقية: انقطاع الكهرباء والانترنت، البيع بالدين، تعدد العملات والمحافظ، وتاريخ هجري وميلادي معا.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">📴</div><h3>دون انترنت نهائيا</h3><p>البيع والمخزون والديون والمحاسبة والتقارير تعمل محليا بالكامل، ومؤشر دائم أسفل الشاشة يؤكد أنك تعمل دون اتصال.</p></div>
+<div class="card"><div class="icon">📱</div><h3>لوحة المالك على الهاتف</h3><p>امسح رمز QR بكاميرا هاتفك على واي فاي المحل نفسه، فتفتح لوحة فيها مبيعات اليوم والربح والديون والمخزون الناقص وتتحدث تلقائيا، للقراءة فقط دون أي تعديل.</p></div>
+<div class="card"><div class="icon">✈️</div><h3>مراقبة لحظية عبر Telegram</h3><p>مبيعاتك وإيراداتك وتنبيهات محلك تصلك إلى جوالك أولا بأول، وتقارير فروعك ترسل وتجمع عبر Telegram دون سيرفر.</p></div>
+<div class="card"><div class="icon">📥</div><h3>استيراد من نظامك القديم</h3><p>الأصناف بكمياتها وتكلفتها، والزبائن بديونهم، من ملف Excel أو CSV أو بلصق الجدول مباشرة من Excel.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>كاشير سريع باختصارات</h3><p>أصناف سريعة مثبتة للبيع بضغطة، واختصارات F1 للبحث وF2 للخصم وF3 لتعليق الفاتورة وF4 للمرتجع وF5 لسداد دين وF12 للدفع، وحفظ تلقائي للفاتورة كل 3 ثوان.</p></div>
+<div class="card"><div class="icon">📒</div><h3>دفتر الدين الذكي</h3><p>تصنيف كل عميل ملتزم أو تنبيه أو متعثر، أكبر الديون في الرئيسية، بحث بالاسم أو الجوال، تذكيرات، وسداد جزئي وربط الفاتورة بعميل.</p></div>
+<div class="card"><div class="icon">📦</div><h3>أصناف ودفعات ووحدات</h3><p>دفعات لكل صنف، وحدات كيس وباكت وحبة، أصناف موزونة وباركود ميزان، وفلتر نواقص وتنبيه تحت حد الطلب.</p></div>
+<div class="card"><div class="icon">⏳</div><h3>صلاحية FEFO بلا خسارة صامتة</h3><p>البيع يخصم من الدفعة الأقرب انتهاء تلقائيا، وقيمة الخسارة المعرضة للانتهاء ظاهرة بالريال، مع إتلاف أو إرجاع للمورد وتسجيل التالف.</p></div>
+<div class="card"><div class="icon">💱</div><h3>عملات ومحافظ يمنية</h3><p>ريال قديم وجديد وسعودي ودولار بأسعار صرف ظاهرة دائما، وحسابات الكريمي وبنك التضامن وجوالي وغيرها بإيداع وسحب وتحويل ورسوم.</p></div>
+<div class="card"><div class="icon">🏪</div><h3>فروع متعددة موحدة</h3><p>كل فرع يصدر تقريره اليومي أو الشهري، فتجمعها في تقرير موحد بمبيعات كل فرع وربحه وديونه ونواقصه، وتنبيه بالفرع الذي لم يصل تقريره.</p></div>
+<div class="card"><div class="icon">💾</div><h3>نسخ احتياطي على فلاشة</h3><p>نسخة بضغطة على فلاشة أو قرص آخر بعيدا عن الجهاز، وقائمة بالنسخ السابقة بتاريخها وحجمها واستعادة فورية عند الحاجة.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>ورديات وصلاحيات ورقابة</h3><p>فتح وردية وإغلاقها، مستخدمون وصلاحيات مدير وكاشير، مبيعات حسب الكاشير، وطباعة الفواتير والتقارير بشعار محلك واسم فرعك.</p></div>
+</div></div></section>
+
+<section id="accounting" style="background:#fff"><div class="wrap">
+<div class="sec-head"><span class="kicker">ليس كاشيرا فقط</span><h2>محاسبة كاملة مزدوجة القيد داخل نظام البيع نفسه</h2><p>كل فاتورة بيع وشراء وسداد ومصروف تتحول تلقائيا إلى قيد محاسبي، فتخرج قوائمك المالية جاهزة لأي فترة تختارها وقابلة للطباعة بشعار محلك.</p></div>
+<div class="chips">
+<span class="chip">دفتر اليومية</span><span class="chip">دفتر الأستاذ</span><span class="chip">ميزان المراجعة</span><span class="chip">قائمة الدخل</span><span class="chip">الميزانية العمومية</span><span class="chip">رأس المال والمسحوبات</span><span class="chip">المصروفات</span><span class="chip">شجرة حسابات جاهزة</span><span class="chip">المخزون الافتتاحي</span><span class="chip">فروقات الجرد والتسويات</span>
+</div>
+<div class="note">صندوق وبنوك ومحافظ وذمم عملاء ومخزون وموردون ورأس مال، أصولك وخصومك وحقوق ملكيتك وأرباحك المتراكمة أمامك برقم واحد واضح، فلا تختلط أموالك الشخصية ومسحوباتك بأموال المحل.</div>
+</div></section>
+
+<section class="dark" id="telegram"><div class="wrap split">
+<div>
+<span class="kicker" style="color:var(--gold2)">عينك على محلك وفروعك أينما كنت</span>
+<h2>مبيعاتك وإيراداتك تصلك إلى Telegram لحظة بلحظة</h2>
+<p style="color:#d7e3f4;margin-top:12px">اترك المحل بيد العامل واطمئن، وإن كان عندك أكثر من فرع فكل فرع يرسل تقريره فتجتمع فروعك كلها في تقرير موحد واحد.</p>
+<ul class="checks">
+<li>إشعار فوري بالمبيعات والإيرادات وسداد الديون</li>
+<li>تقرير يومي: صافي المبيعات والربح التقريبي وحركة الصندوق والدين الجديد</li>
+<li>تصدير ملف كل فرع وإرساله إلى Telegram واستيراد ملفات الفروع</li>
+<li>تقرير موحد يومي أو شهري لكل فرع: فواتير ومبيعات وربح وديون ونواقص</li>
+<li>تنبيه واضح بالفرع الذي لم يصل تقريره بعد</li>
+</ul>
+<a class="btn btn-gold" style="margin-top:26px" href="#contact">فعّل مراقبة محلك الآن</a>
+</div>
+<div class="phone"><div class="chat">
+<div class="chat-title">✈️ AL-Maqam POS | محلي</div>
+<div class="msg">🧾 <b>فاتورة بيع جديدة</b><br>المبلغ: 12,500 ريال<br>الدفع: نقدا | الكاشير: أحمد<span class="time">10:42 ص</span></div>
+<div class="msg">📒 <b>بيع بالدين</b><br>العميل: أبو محمد<br>المبلغ: 8,000 ريال | إجمالي دينه: 35,000<span class="time">11:15 ص</span></div>
+<div class="msg">✅ <b>سداد دين</b><br>العميل: أبو محمد سدد 20,000 ريال<br>المتبقي عليه: 15,000 ريال<span class="time">01:03 م</span></div>
+<div class="msg">📊 <b>تقرير اليوم</b><br>المبيعات: 184,300 ريال<br>الربح التقريبي: 31,750 ريال<span class="time">09:00 م</span></div>
+</div></div>
+</div></section>
+
+<section id="import"><div class="wrap">
+<div class="sec-head"><span class="kicker">الانتقال دون تعب</span><h2>أصنافك وزبائنك وديونهم تنتقل معك من نظامك القديم</h2><p>لا تعيد إدخال آلاف الأصناف ولا ديون الزبائن يدويا، وتبدأ البيع في نفس اليوم.</p></div>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>صدّر من نظامك القديم</h3><p>افتح ملف نظامك القديم في Excel واحفظه بصيغة xlsx أو CSV.</p></div>
+<div class="step"><div class="num">2</div><h3>استورد ملفا أو الصق مباشرة</h3><p>اختر الملف، أو انسخ الجدول من Excel مع صف العناوين والصقه في النظام مباشرة.</p></div>
+<div class="step"><div class="num">3</div><h3>راجع وابدأ البيع</h3><p>الأصناف بكمياتها وتكلفتها، والزبائن بديونهم، جاهزة في دفترك من أول يوم.</p></div>
+</div>
+<div class="note">نرافقك في خطوة الاستيراد خطوة بخطوة حتى ترى أصنافك وديون زبائنك كاملة داخل النظام، مهما كان نظامك السابق.</div>
+</div></section>
+
+<section id="screens" style="background:#fff"><div class="wrap">
+<div class="sec-head"><span class="kicker">من داخل النظام</span><h2>صور حقيقية من واجهة AL-Maqam POS</h2><p>23 شاشة من النظام نفسه، اضغط على أي صورة لتكبيرها والتنقل بينها.</p></div>
+<div class="gallery" id="gallery">
+<figure class="shot"><img loading="lazy" src="./screen-01.png" alt="الرئيسية"><figcaption>الرئيسية ولوحة المتابعة</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-02.png" alt="البيع"><figcaption>شاشة البيع والكاشير</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-03.png" alt="دفتر الدين"><figcaption>دفتر الدين والعملاء</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-04.png" alt="الأصناف"><figcaption>الأصناف والدفعات والوحدات</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-05.png" alt="فاتورة شراء"><figcaption>فاتورة شراء واستلام بضاعة</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-06.png" alt="سجل المشتريات"><figcaption>سجل المشتريات والمتبقي للمورد</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-07.png" alt="الموردون"><figcaption>الموردون وحساباتهم</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-08.png" alt="الصلاحية"><figcaption>الصلاحية FEFO والخسارة المعرضة</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-09.png" alt="تقرير المحل"><figcaption>تقرير المحل اليومي</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-10.png" alt="الفروع"><figcaption>التقرير الموحد للفروع</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-11.png" alt="المصروفات"><figcaption>المصروفات وطرق الدفع</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-12.png" alt="رأس المال"><figcaption>رأس المال والمسحوبات</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-13.png" alt="دفتر اليومية"><figcaption>دفتر اليومية</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-14.png" alt="دفتر الأستاذ"><figcaption>دفتر الأستاذ</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-15.png" alt="ميزان المراجعة"><figcaption>ميزان المراجعة</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-16.png" alt="قائمة الدخل"><figcaption>قائمة الدخل</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-17.png" alt="الميزانية"><figcaption>الميزانية العمومية</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-18.png" alt="الطباعة"><figcaption>طباعة التقارير بشعار المحل</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-19.png" alt="الاستيراد"><figcaption>استيراد بيانات من نظام قديم</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-20.png" alt="النسخ الاحتياطي"><figcaption>النسخ الاحتياطي والاستعادة</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-21.png" alt="البنوك والمحافظ"><figcaption>البنوك والمحافظ الإلكترونية</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-22.png" alt="لوحة الهاتف"><figcaption>لوحة المالك على الهاتف</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="./screen-23.png" alt="تسجيل الدخول"><figcaption>تسجيل الدخول والصلاحيات</figcaption></figure>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><span class="kicker">مقارنة صريحة</span><h2>ما الذي يميز المقام عن الأنظمة التقليدية؟</h2></div>
+<div style="overflow-x:auto"><table>
+<tr><th>الميزة</th><th class="hl">AL-Maqam POS</th><th>الأنظمة التقليدية</th></tr>
+<tr><td>العمل دون انترنت</td><td class="yes">✓ كامل ومحلي دائما</td><td class="no">يتوقف أو يتعطل</td></tr>
+<tr><td>محاسبة مزدوجة القيد</td><td class="yes">✓ يومية وأستاذ وميزانية وقائمة دخل</td><td class="no">كاشير فقط غالبا</td></tr>
+<tr><td>مراقبة Telegram والفروع</td><td class="yes">✓ لحظية وتقرير موحد للفروع</td><td class="no">غير متوفرة</td></tr>
+<tr><td>لوحة مالك على الهاتف</td><td class="yes">✓ بواي فاي المحل ودون انترنت</td><td class="no">غير متوفرة</td></tr>
+<tr><td>استيراد من نظام قديم</td><td class="yes">✓ أصناف وكميات وتكلفة وزبائن وديون</td><td class="no">إدخال يدوي متعب</td></tr>
+<tr><td>صلاحية FEFO</td><td class="yes">✓ دفعات وخسارة معرضة وإرجاع للمورد</td><td class="no">تاريخ انتهاء فقط</td></tr>
+<tr><td>بنوك ومحافظ يمنية</td><td class="yes">✓ كريمي وتضامن وجوالي وغيرها</td><td class="no">نقد فقط غالبا</td></tr>
+<tr><td>التكلفة</td><td class="yes">✓ ترخيص مدى الحياة</td><td class="no">اشتراكات متكررة</td></tr>
+</table></div></div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><span class="kicker">قبل أن تسأل</span><h2>أسئلة تتكرر من أصحاب البقالات</h2></div>
+<div class="faq">
+<details><summary>هل يعمل النظام فعلا دون انترنت؟</summary><p>نعم، البيع والمخزون والديون والمحاسبة والتقارير والطباعة ولوحة الهاتف تعمل محليا بالكامل. الانترنت يستخدم فقط لإرسال تنبيهات وتقارير Telegram عند توفره.</p></details>
+<details><summary>عندي نظام قديم، هل أبدأ من الصفر؟</summary><p>لا. استورد أصنافك بكمياتها وتكلفتها وزبائنك بديونهم من ملف Excel أو CSV، أو الصق الجدول مباشرة من Excel، ونرافقك في هذه الخطوة حتى تكتمل.</p></details>
+<details><summary>كيف أتابع محلي من هاتفي؟</summary><p>بطريقتين: تنبيهات وتقارير Telegram تصلك أينما كنت، ولوحة مالك على هاتفك داخل المحل تمسح رمز QR على واي فاي المحل نفسه فترى مبيعات اليوم والربح والديون والمخزون الناقص، للقراءة فقط دون تعديل.</p></details>
+<details><summary>عندي أكثر من فرع، كيف أجمع تقاريرها؟</summary><p>كل فرع يصدر ملف تقريره اليومي أو الشهري ويرسله عبر Telegram، وتستورد ملفات الفروع فيظهر لك تقرير موحد لكل فرع، مع تنبيه بالفرع الذي لم يصل تقريره.</p></details>
+<details><summary>هل هذه محاسبة حقيقية أم تقارير بيع فقط؟</summary><p>محاسبة مزدوجة القيد: دفتر يومية ودفتر أستاذ وميزان مراجعة وقائمة دخل وميزانية عمومية ورأس مال ومسحوبات، وكلها تتولد تلقائيا من عمليات البيع والشراء والسداد والمصروفات.</p></details>
+<details><summary>ماذا لو تلف الجهاز أو سرق؟</summary><p>انسخ بياناتك بضغطة على فلاشة أو قرص آخر واحتفظ بها بعيدا عن الجهاز، وعند الحاجة تستعيد أي نسخة سابقة بتاريخها من قائمة النسخ.</p></details>
+<details><summary>هل يوجد اشتراك شهري؟</summary><p>الترخيص مدى الحياة دون اشتراك شهري، مع تركيب وتدريب ودعم عبر واتساب لجميع المحافظات عن بعد.</p></details>
+</div></div></section>
+
+<section class="cta" id="contact"><div class="wrap cta-grid">
+<div>
+<span class="kicker" style="color:var(--gold2)">ابدأ اليوم</span>
+<h2>احجز نسختك التجريبية وشاهد النظام على أصناف محلك</h2>
+<p>تواصل معنا واتساب أو اتصالا، وسنرتب لك عرضا عمليا ونسخة تجريبية، مع نقل أصنافك وزبائنك وديونهم من نظامك القديم إن وجد.</p>
+<div class="phones">
+<a class="phone-link" href="https://wa.me/967782885782" target="_blank" rel="noopener">782 885 782 <span>واتساب واتصال</span></a>
+<a class="phone-link" href="https://wa.me/967771766514" target="_blank" rel="noopener">771 766 514 <span>واتساب واتصال</span></a>
+</div></div>
+<form id="trialForm">
+<h3>طلب نسخة تجريبية</h3>
+<p>املأ البيانات وسيفتح واتساب برسالة جاهزة للإرسال.</p>
+<label for="fName">اسمك</label><input id="fName" type="text" placeholder="مثال: محمد أحمد" required>
+<label for="fStore">اسم البقالة أو المحل</label><input id="fStore" type="text" placeholder="مثال: بقالة النور" required>
+<label for="fGov">المحافظة</label><input id="fGov" type="text" placeholder="مثال: تعز" required>
+<label for="fOld">هل عندك نظام قديم تريد نقل بياناته؟</label>
+<select id="fOld"><option>نعم، عندي نظام قديم وأريد استيراد الأصناف والديون</option><option>لا، سأبدأ من جديد</option><option>عندي ملف Excel بالأصناف</option><option>عندي أكثر من فرع</option></select>
+<button class="btn btn-wa" type="submit">إرسال الطلب عبر واتساب</button>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<img src="./logo.png" alt="AL-Maqam Software">
+<div><b>AL-Maqam POS</b> | AL-Maqam Software</div>
+<div>نظام محاسبي وتجاري للبقالات والمحلات في جميع المحافظات اليمنية</div>
+<div style="margin-top:8px">للحجز وطلب نسخة تجريبية: <a href="tel:+967782885782" style="color:var(--gold2);font-weight:900">782885782</a> | <a href="tel:+967771766514" style="color:var(--gold2);font-weight:900">771766514</a></div>
+<div style="margin-top:10px;font-size:13px">© 2026 AL-Maqam Software. جميع الحقوق محفوظة.</div>
+</div></footer>
+<div class="mobile-bar">
+<a class="btn btn-wa" href="https://wa.me/967782885782" target="_blank" rel="noopener">واتساب: اطلب تجريبية</a>
+<a class="btn btn-gold" href="tel:+967782885782">اتصال</a>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق">✕</button>
+<button class="lb-btn lb-prev" id="lbPrev" aria-label="السابق">›</button>
+<div><img id="lbImg" src="" alt=""><div class="lb-cap" id="lbCap"></div></div>
+<button class="lb-btn lb-next" id="lbNext" aria-label="التالي">‹</button>
+</div>
+<script>
+var gallery=document.getElementById('gallery');
+var shots=Array.prototype.slice.call(gallery.querySelectorAll('.shot'));
+var loaded=[];
+function refreshGallery(){
+loaded=shots.filter(function(s){return s.style.display!=='none'});
+var empty=gallery.querySelector('.empty');
+if(loaded.length===0&&!empty){var d=document.createElement('div');d.className='empty';d.textContent='صور واجهة النظام الحقيقية تضاف هنا قريبا، تواصل معنا لتشاهد عرضا عمليا مباشرا.';gallery.appendChild(d);}
+else if(loaded.length>0&&empty){empty.remove();}
+}
+shots.forEach(function(shot){
+var img=shot.querySelector('img');
+img.addEventListener('error',function(){shot.style.display='none';refreshGallery();});
+img.addEventListener('load',refreshGallery);
+if(img.complete&&img.naturalWidth===0){shot.style.display='none';}
+});
+refreshGallery();
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),idx=0;
+function show(i){refreshGallery();if(!loaded.length)return;idx=(i+loaded.length)%loaded.length;var img=loaded[idx].querySelector('img');lbImg.src=img.src;lbCap.textContent=loaded[idx].querySelector('figcaption').textContent;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+shots.forEach(function(shot){shot.addEventListener('click',function(){refreshGallery();show(loaded.indexOf(shot));});});
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',function(e){e.stopPropagation();show(idx-1);});
+document.getElementById('lbNext').addEventListener('click',function(e){e.stopPropagation();show(idx+1);});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(idx-1);if(e.key==='ArrowLeft')show(idx+1);});
+document.getElementById('trialForm').addEventListener('submit',function(e){
+e.preventDefault();
+var text='طلب نسخة تجريبية من نظام AL-Maqam POS\nالاسم: '+document.getElementById('fName').value.trim()+'\nالمحل: '+document.getElementById('fStore').value.trim()+'\nالمحافظة: '+document.getElementById('fGov').value.trim()+'\nالنظام القديم: '+document.getElementById('fOld').value;
+window.open('https://wa.me/967782885782?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>
